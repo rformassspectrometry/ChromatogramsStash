@@ -50,7 +50,7 @@
 #'
 #' @param path `character(1)` with the path of the stash
 #'
-#' @return input object but with relative data storage names (relative
+#' @return input object but with relative data origin names (relative
 #' **within** the stash folder)
 #'
 #' @importFrom MsCoreUtils common_path
@@ -58,7 +58,7 @@
 #' @importFrom Chromatograms dataOrigin
 #'
 #' @noRd
-.consolidate_data_storage <- function(x, path) {
+.consolidate_data_origin <- function(x, path) {
     bp <- normalizePath(common_path(dataOrigin(x)))
     ufiles <- normalizePath(unique(dataOrigin(x)))
     nfiles <- sub(bp, file.path(path, ""), ufiles, fixed = TRUE)

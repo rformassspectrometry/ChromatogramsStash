@@ -39,7 +39,7 @@
 #' directory defined with argument `param` of the `AlabasterParam`.
 #' `readMsObject()` with `AlabasterParam` restores a previously stashed
 #' `ChromBackend` object. Optional parameter `chromatogramsPath` allows to
-#' specify the storage path of the chromatographic data files referenced by the
+#' specify the origin path of the chromatographic data files referenced by the
 #' `ChromBackendMzR` (in case they are no longer in the same directory when
 #' saving the object).
 #'
@@ -150,7 +150,7 @@ setMethod("saveMsObject", signature(object = "ChromBackendMzR",
               writeLines(paste0("# ", class(object)[1L]), con = fl)
               if (nrow(object@chromData)) {
                   if (consolidate)
-                      object <- .consolidate_data_storage(object, param@path)
+                      object <- .consolidate_data_origin(object, param@path)
                   .write_chromatograms_data(object@chromData, fl, append = TRUE)
               }
           })
@@ -203,7 +203,7 @@ setMethod("saveObject", "ChromBackendMzR", function(x, path,
     .check_overwriting(file.path(path, "OBJECT"))
     saveObjectFile(path, "chrom_backend_mz_r")
     if (consolidate && nrow(x@chromData))
-        x <- .consolidate_data_storage(x, path)
+        x <- .consolidate_data_origin(x, path)
     altSaveObject(x@chromData, path = file.path(path, "chromatograms_data"))
 })
 

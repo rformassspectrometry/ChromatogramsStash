@@ -77,7 +77,7 @@ provided \code{ChromBackendMzR} object in an \emph{alabster}-based format into t
 directory defined with argument \code{param} of the \code{AlabasterParam}.
 \code{readMsObject()} with \code{AlabasterParam} restores a previously stashed
 \code{ChromBackend} object. Optional parameter \code{chromatogramsPath} allows to
-specify the storage path of the chromatographic data files referenced by the
+specify the origin path of the chromatographic data files referenced by the
 \code{ChromBackendMzR} (in case they are no longer in the same directory when
 saving the object).
 
