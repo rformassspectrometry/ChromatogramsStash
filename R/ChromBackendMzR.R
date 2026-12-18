@@ -189,3 +189,76 @@ setMethod("readMsObject", signature(object = "ChromBackendMzR",
 ##    AlabasterParam
 ################################################################################
 
+#' @importMethodsFrom alabaster.base saveObject
+#'
+#' @importFrom alabaster.base saveObjectFile
+#'
+#' @importFrom alabaster.base altSaveObject
+#'
+#' @rdname ChromBackendMzRStash
+setMethod("saveObject", "ChromBackendMzR", function(x, path,
+                                                    consolidate = FALSE, ...) {
+    ## x <- dropNaChromatogramsVariables(x)
+    dir.create(path, showWarnings = FALSE, recursive = TRUE)
+    .check_overwriting(file.path(path, "OBJECT"))
+    saveObjectFile(path, "chrom_backend_mz_r")
+    if (consolidate && nrow(x@chromData))
+        x <- .consolidate_data_storage(x, path)
+    altSaveObject(x@chromData, path = file.path(path, "chromatograms_data"))
+})
+
+#' @importFrom alabaster.base registerValidateObjectFunction
+#'
+#' @importFrom alabaster.base readObjectFile
+#'
+#' @noRd
+validateChromBackendMzR <- function(path = character(), metadata = list()) {
+    .check_directory_content(path, c("OBJECT", "chromatograms_data"))
+    ob <- readObjectFile(path)
+    if (ob$type != "chrom_backend_mz_r")
+        stop("Invalid OBJECT format. Expected \"chrom_backend_mz_r\"",
+             call. = FALSE)
+}
+
+#' @importFrom alabaster.base altReadObject
+#'
+#' @importFrom alabaster.base registerReadObjectFunction
+#'
+#' @importFrom Chromatograms ChromBackendMzR
+#'
+#' @noRd
+readChromBackendMzR <- function(path = character(), metadata = list(),
+                             chromatogramsPath = character()) {
+    validateChromBackendMzR(path, metadata)
+    be <- ChromBackendMzR()
+    be@chromData <- as.data.frame(altReadObject(
+                                        file.path(path, "chromatograms_data")))
+    if(nrow(be@chromData)) {
+        if (length(chromatogramsPath))
+            dataOrigin(be) <- chromatogramsPath
+        if (all(grepl("^[.](/|\\\\)", unique(be@chromData$dataOrigin))))
+            be@chromData$dataOrigin <- .stash_to_absolute_path(
+                be@chromData$dataOrigin, param@path)
+    }
+    if (nrow(be@chromData) &&
+            !all(file.exists(unique(be@chromData$dataOrigin))))
+        stop("One or more data file(s) missing. Please use parameter ",
+             "'chromatogramsPath' if data files have been moved.")
+    validObject(be)
+    be
+}
+
+#' @rdname ChromBackendMzRStash
+setMethod("saveMsObject", signature(object = "ChromBackendMzR",
+                                    param = "AlabasterParam"),
+          function(object, param, consolidate = FALSE) {
+              saveObject(object, path = param@path, consolidate = consolidate)
+          })
+
+#' @rdname ChromBackendMzRStash
+setMethod("readMsObject", signature(object = "ChromBackendMzR",
+                                    param = "AlabasterParam"),
+          function(object, param, chromatogramsPath = character()) {
+              readChromBackendMzR(path = param@path,
+                                  chromatogramsPath = chromatogramsPath)
+          })

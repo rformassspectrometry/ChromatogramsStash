@@ -4,11 +4,20 @@
 \alias{ChromatogramsStash}
 \alias{saveMsObject,Chromatograms,PlainTextParam-method}
 \alias{readMsObject,Chromatograms,PlainTextParam-method}
+\alias{saveObject,Chromatograms-method}
+\alias{saveMsObject,Chromatograms,AlabasterParam-method}
+\alias{readMsObject,Chromatograms,AlabasterParam-method}
 \title{Chromatograms Stash}
 \usage{
 \S4method{saveMsObject}{Chromatograms,PlainTextParam}(object, param, ...)
 
 \S4method{readMsObject}{Chromatograms,PlainTextParam}(object, param, ...)
+
+\S4method{saveObject}{Chromatograms}(x, path, ...)
+
+\S4method{saveMsObject}{Chromatograms,AlabasterParam}(object, param, ...)
+
+\S4method{readMsObject}{Chromatograms,AlabasterParam}(object, param, ...)
 }
 \arguments{
 \item{object}{A \code{Chromatograms} object.}
@@ -21,10 +30,10 @@ for example \code{consolidate} or \code{chromatogramsPath}. See the
 \code{saveMsObject()} and \code{readMsObject()} documentation of the used
 \code{ChromBackend} class for information on supported arguments.}
 
+\item{x}{A \code{Chromatograms} object.}
+
 \item{path}{For \code{saveObject()}: \code{character(1)} with the path where the
 object should be stored in.}
-
-\item{x}{A \code{Chromatograms} object.}
 }
 \value{
 \code{readMsObject()} returns a \link[Chromatograms:Chromatograms]{Chromatograms::Chromatograms} object.

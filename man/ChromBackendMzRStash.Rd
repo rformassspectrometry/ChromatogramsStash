@@ -4,11 +4,20 @@
 \alias{ChromBackendMzRStash}
 \alias{saveMsObject,ChromBackendMzR,PlainTextParam-method}
 \alias{readMsObject,ChromBackendMzR,PlainTextParam-method}
+\alias{saveObject,ChromBackendMzR-method}
+\alias{saveMsObject,ChromBackendMzR,AlabasterParam-method}
+\alias{readMsObject,ChromBackendMzR,AlabasterParam-method}
 \title{ChromBackendMzR Stash}
 \usage{
 \S4method{saveMsObject}{ChromBackendMzR,PlainTextParam}(object, param, consolidate = FALSE)
 
 \S4method{readMsObject}{ChromBackendMzR,PlainTextParam}(object, param, chromatogramsPath = character())
+
+\S4method{saveObject}{ChromBackendMzR}(x, path, consolidate = FALSE, ...)
+
+\S4method{saveMsObject}{ChromBackendMzR,AlabasterParam}(object, param, consolidate = FALSE)
+
+\S4method{readMsObject}{ChromBackendMzR,AlabasterParam}(object, param, chromatogramsPath = character())
 }
 \arguments{
 \item{object}{An \code{ChromBackendMzR} object.}
@@ -24,10 +33,10 @@ the path to the chromatographic data files (mzML, mzXML or CDF) in case
 they are on longer available in the folder referred to by the original
 stashed \code{ChromBackendMzR} object.}
 
+\item{x}{An \code{ChromBackendMzR} object.}
+
 \item{path}{For \code{saveObject()}: \code{character(1)} with the path where the
 object should be stored in.}
-
-\item{x}{An \code{ChromBackendMzR} object.}
 
 \item{...}{Currently ignored.}
 }

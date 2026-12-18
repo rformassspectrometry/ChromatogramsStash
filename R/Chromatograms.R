@@ -184,7 +184,62 @@ setMethod("readMsObject", signature(object = "Chromatograms",
 ##    AlabasterParam
 ################################################################################
 
+#' @rdname ChromatogramsStash
+#'
+#' @exportMethod saveObject
+setMethod("saveObject", "Chromatograms", function(x, path, ...) {
+    if (!hasMethod("saveObject", class(x@backend)[1L]))
+        stop("No method to save a backend of type \"", class(x@backend)[1L],
+             "\" available yet. Consider changing to one of the supported ",
+             "MS backends using the 'setBackend()' method.")
+    dir.create(path = path, recursive = TRUE, showWarnings = FALSE)
+    altSaveObject(x@backend, path = file.path(path, "backend"), ...)
+    saveObjectFile(path, "chromatograms",
+                   list(chromatograms = list(version = "1.0")))
+    .export_chromatograms_processing_queue(x, path = path)
+    altSaveObject(x@processing, path = file.path(path, "processing"))
+    altSaveObject(x@processingChunkSize,
+                  path = file.path(path, "processing_chunk_size"))
+})
 
+validateAlabasterChromatograms <- function(path = character(),
+                                            metadata = list()) {
+    .check_directory_content(path, c("OBJECT", "backend",
+                                     "chromatograms_processing_queue.json",
+                                     "processing", "processing_chunk_size"))
+    ob <- readObjectFile(path)
+    if (ob$type != "chromatograms")
+        stop("Invalid OBJECT format. Expected \"chromatograms\"", call. = FALSE)
+}
+
+#' @importFrom Chromatograms Chromatograms
+readAlabasterChromatograms <- function(path = character(), metadata = list(),
+                                        ...) {
+    validateAlabasterChromatograms(path, metadata)
+    c <- Chromatograms()
+    c@backend <- altReadObject(file.path(path, "backend"), ...)
+    c <- .import_chromatograms_processing_queue(
+                    c, file.path(path, "chromatograms_processing_queue.json"))
+    c@processing <- altReadObject(file.path(path, "processing"))
+    c@processingChunkSize <- altReadObject(
+        file.path(path, "processing_chunk_size"))
+    validObject(c)
+    c
+}
+
+#' @rdname ChromatogramsStash
+setMethod("saveMsObject", signature(object = "Chromatograms",
+                                    param = "AlabasterParam"),
+          function(object, param, ...) {
+              saveObject(object, path = param@path, ...)
+          })
+
+#' @rdname ChromatogramsStash
+setMethod("readMsObject", signature(object = "Chromatograms",
+                                    param = "AlabasterParam"),
+          function(object, param, ...) {
+              readAlabasterChromatograms(path = param@path, ...)
+          })
 
 ################################################################################
 ##    Internal functions
