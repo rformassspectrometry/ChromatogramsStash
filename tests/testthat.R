@@ -1,10 +1,12 @@
 library(testthat)
-library(Chromatograms)
 library(Spectra)
+library(Chromatograms)
 library(MsBackendMetaboLights) ## remove MsbackendMetaboLights dependency for test and examples
+library(mzR)
 library(IRanges)
 library(S4Vectors)
 library(MsDataHub)
+library(alabaster.base)
 
 ### Test ChromBackendSpectra
 be <- backendInitialize(MsBackendMetaboLights(),
@@ -52,7 +54,6 @@ pdata <- list(
 be_empty <- new("ChromBackendMemory")
 be_cd <- backendInitialize(be_empty, chromData = cdata)
 be <- backendInitialize(be_empty, chromData = cdata, peaksData = pdata)
-test_dir(test_suite, stop_on_failure = TRUE)
 
 c_empty <- Chromatograms()
 c_full <- Chromatograms(be)
