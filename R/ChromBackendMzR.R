@@ -238,7 +238,7 @@ readChromBackendMzR <- function(path = character(), metadata = list(),
             dataOrigin(be) <- chromatogramsPath
         if (all(grepl("^[.](/|\\\\)", unique(be@chromData$dataOrigin))))
             be@chromData$dataOrigin <- .stash_to_absolute_path(
-                be@chromData$dataOrigin, param@path)
+                be@chromData$dataOrigin, path)
     }
     if (nrow(be@chromData) &&
             !all(file.exists(unique(be@chromData$dataOrigin))))

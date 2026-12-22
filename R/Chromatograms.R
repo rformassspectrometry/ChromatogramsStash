@@ -9,10 +9,10 @@
 #' `readMsObject()` functions configured with the [PlainTextParam] or
 #' [AlabasterParam] parameter objects, respectively. In both cases, the data
 #' from the `Chromatograms` object is stored into the *stash* directory defined
-#' with the parameter object. Depending on the used MS backend (and parameters
+#' with the parameter object. Depending on the used Chromatograms backend (and parameters
 #' used), the stash can also contain the MS data files.
 #'
-#' At present, `Chromatograms` objects using one of the following MS data
+#' At present, `Chromatograms` objects using one of the following Chromatograms data
 #' backends are supported:
 #'
 #' - `ChromBackendMzR`: see [ChromBackendMzRStash] for details and options.
@@ -191,7 +191,7 @@ setMethod("saveObject", "Chromatograms", function(x, path, ...) {
     if (!hasMethod("saveObject", class(x@backend)[1L]))
         stop("No method to save a backend of type \"", class(x@backend)[1L],
              "\" available yet. Consider changing to one of the supported ",
-             "MS backends using the 'setBackend()' method.")
+             "Chromatograms backends using the 'setBackend()' method.")
     dir.create(path = path, recursive = TRUE, showWarnings = FALSE)
     altSaveObject(x@backend, path = file.path(path, "backend"), ...)
     saveObjectFile(path, "chromatograms",

@@ -44,10 +44,10 @@ file-based or \emph{alabaster}-based formats using the \code{saveMsObject()} or
 \code{readMsObject()} functions configured with the \link[MsStash:PlainTextParam]{PlainTextParam} or
 \link[MsStash:AlabasterParam]{AlabasterParam} parameter objects, respectively. In both cases, the data
 from the \code{Chromatograms} object is stored into the \emph{stash} directory defined
-with the parameter object. Depending on the used MS backend (and parameters
+with the parameter object. Depending on the used Chromatograms backend (and parameters
 used), the stash can also contain the MS data files.
 
-At present, \code{Chromatograms} objects using one of the following MS data
+At present, \code{Chromatograms} objects using one of the following Chromatograms data
 backends are supported:
 \itemize{
 \item \code{ChromBackendMzR}: see \link{ChromBackendMzRStash} for details and options.
