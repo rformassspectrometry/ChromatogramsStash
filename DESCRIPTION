@@ -33,12 +33,16 @@ Imports:
     S4Vectors,
     alabaster.base,
     jsonlite,
+    MsCoreUtils,
     BiocParallel
 Suggests:
+    knitr,
     BiocStyle,
     MsDataHub,
+    mzR,
     testthat,
-    MsBackendMetaboLights
+    MsBackendMetaboLights,
+    fs
 License: GPL-3
 Encoding: UTF-8
 VignetteBuilder: knitr

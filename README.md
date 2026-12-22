@@ -14,8 +14,8 @@
 ## Overview
 
 [**MsStash**](https://github.com/RforMassSpectrometry/MsStash) defines a
-framework for flexible, language-agnostic import and export formats for mass
-spectrometry (MS) data objects in R. The **ChromatogramsStash** package
+framework for flexible, language-agnostic import and export formats for
+chromatograms data objects in R. The **ChromatogramsStash** package
 implements this framework for `Chromatograms` objects and its data backends.
 
 ---
@@ -39,7 +39,7 @@ implements this framework for `Chromatograms` objects and its data backends.
 - Structured archival using HDF5 and JSON (via
   [`alabaster.base`](https://doi.org/doi:10.18129/B9.bioc.alabaster.base))
 
-## Supported MS data objects
+## Supported Chromatograms data objects
 
 From the [*Chromatograms*](https://bioconductor.org/packages/Chromatograms) package:
 
