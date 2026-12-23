@@ -33,7 +33,7 @@ test_that("saveMsObject/readMsObject,PlainTextParam works", {
                       "chromatograms_processing_queue.json",
                       basename(unique(dataOrigin(a)))) %in% dir(d)))
     res <- readMsObject(Chromatograms(), ptp)
-    expect_equal(common_path(normalizePath(dataOrigin(res))), normalizePath(d))
+    expect_equal(normalizePath(common_path(dataOrigin(res))), normalizePath(d))
     ## TODO: temp fix. Ask if it is a bug.
     res@processingQueue[[1]]@FUN <- "filterPeaksData"
     expect_equal(rtime(res), rtime(a))
@@ -140,7 +140,7 @@ test_that("saveMsObject,readMsObject,AlabasterParam works", {
     expect_no_error(saveMsObject(a, ap, consolidate = TRUE))
     res <- readMsObject(Chromatograms(), param = ap)
     expect_s4_class(res, "Chromatograms")
-    expect_equal(common_path(normalizePath(dataOrigin(res))),
+    expect_equal(normalizePath(common_path(dataOrigin(res))),
                  normalizePath(file.path(d, "backend")))
     ## TODO: temp fix. Ask if it is a bug.
     res@processingQueue[[1]]@FUN <- "filterPeaksData"

@@ -33,7 +33,7 @@ test_that("saveMsObject/readMsObject,ChromBackendMzR,PlainTextParam works", {
                       basename(unique(dataOrigin(be_mzr)))) %in% dir(d)))
     res <- readMsObject(ChromBackendMzR(), p)
     expect_s4_class(res, "ChromBackendMzR")
-    expect_equal(common_path(normalizePath(dataOrigin(res))), normalizePath(d))
+    expect_equal(normalizePath(common_path(dataOrigin(res))), normalizePath(d))
     unlink(d, recursive = TRUE)
 })
 
@@ -78,7 +78,7 @@ test_that("alabaster functionality works for ChromBackendMzR", {
     expect_no_error(saveObject(be_mzr, d, consolidate = TRUE))
     expect_true(all(basename(unique(dataOrigin(be_mzr))) %in% dir(d)))
     res <- readMsObject(ChromBackendMzR(), param = AlabasterParam(d))
-    expect_equal(common_path(normalizePath(dataOrigin(res))), normalizePath(d))
+    expect_equal(normalizePath(common_path(dataOrigin(res))), normalizePath(d))
 
     ## Removing the data files
     unlink(file.path(d, basename(unique(dataOrigin(be_mzr)))))
@@ -104,7 +104,7 @@ test_that("alabaster functionality works for ChromBackendMzR", {
     expect_no_error(saveMsObject(be_mzr, p, consolidate = TRUE))
     expect_true(all(basename(unique(dataOrigin(be_mzr))) %in% dir(d)))
     res <- readMsObject(ChromBackendMzR(), p)
-    expect_equal(common_path(normalizePath(dataOrigin(res))), normalizePath(d))
+    expect_equal(normalizePath(common_path(dataOrigin(res))), normalizePath(d))
 
     unlink(d, recursive = TRUE)
 })
@@ -119,7 +119,7 @@ test_that("saveObject,ChromBackendMzR works with different chromatograms base pa
     file.copy(MRM_file[1], f1)
     file.copy(MRM_file[1], f2)
     a <- backendInitialize(ChromBackendMzR(), c(f1, f2))
-    expect_equal(common_path(normalizePath(dataOrigin(a))),
+    expect_equal(normalizePath(common_path(dataOrigin(a))),
                  normalizePath(tempdir()))
 
     d <- file.path(tempdir(), "test_mzr")
@@ -127,7 +127,7 @@ test_that("saveObject,ChromBackendMzR works with different chromatograms base pa
     expect_true(all(c("a", "b") %in% dir(d)))
     res <- readMsObject(ChromBackendMzR(), param = AlabasterParam(d))
     expect_true(validObject(res))
-    expect_equal(common_path(normalizePath(dataOrigin(res))), normalizePath(d))
+    expect_equal(normalizePath(common_path(dataOrigin(res))), normalizePath(d))
     expect_equal(res$mz, a$mz)
 
     ## Move the stash folder.
