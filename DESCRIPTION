@@ -1,0 +1,51 @@
+Package: ChromatogramsStash
+Title: Serialize and restore Chromatograms objects in interoperable file formats
+Version: 0.1.0
+Authors@R:
+    c(person(given = "Johannes", family = "Rainer",
+             email = "Johannes.Rainer@eurac.edu",
+             role = c("aut", "cre"),
+             comment = c(ORCID = "0000-0002-6977-7147")),
+      person(given = "Philippine", family = "Louail",
+             email = "philippine.louail@outlook.com",
+             role = "aut",
+             comment = c(ORCID = "0009-0007-5429-6846")),
+      person(given = "Gabriele", family = "Tomè",
+             email = "gabriele.tome@eurac.edu",
+             role = c("aut"),
+             comment = c(ORCID = "0000-0002-3976-6068",
+             fnd = "MetaRbolomics4Galaxy project (CUP: D53C25001030003) co-funded by the Autonomous Province of Bolzano under the Joint Projects South Tyrol–Germany 2025 program.")))
+Description: The serialization mechanism of R allows to save and load R data
+             objects in a binary format, that can however not be read by other
+             programming languages or software. The ChromatogramsStash package
+             implements the serialization methods from the MsStash package for
+             Chromatograms objects and its ChromBackend classes. A variety of
+             different file formats and types, including HDF5 and JSON-based formats defined by the Bioconductor *alabaster* package are
+             supported. The file type can be defined and configured through a
+             second argument `param` of the save/read methods.
+Depends:
+    R (>= 4.6.0),
+    MsStash
+Imports:
+    methods,
+    Chromatograms,
+    utils,
+    alabaster.base,
+    jsonlite,
+    MsCoreUtils
+Suggests:
+    knitr,
+    BiocStyle,
+    MsDataHub,
+    mzR,
+    testthat,
+    MsBackendMetaboLights,
+    fs
+License: GPL-3
+Encoding: UTF-8
+VignetteBuilder: knitr
+BugReports: https://github.com/RforMassSpectrometry/ChromatogramsStash/issues
+URL: https://github.com/RforMassSpectrometry/ChromatogramsStash
+biocViews: Infrastructure, MassSpectrometry, Metabolomics, DataImport, Proteomics
+Roxygen: list(markdown=TRUE)
+Config/roxygen2/version: 8.1.2

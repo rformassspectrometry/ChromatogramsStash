@@ -1,0 +1,62 @@
+---
+title: "Safely Store Chromatograms Data Objects in a Portable Stash"
+output:
+    BiocStyle::html_document:
+        toc_float: true
+vignette: >
+    %\VignetteIndexEntry{Safely Store Chromatograms Data Object in a Portable Stash}
+    %\VignetteEngine{knitr::rmarkdown}
+    %\VignetteEncoding{UTF-8}
+    %\VignettePackage{ChromatogramsStash}
+    %\VignetteDepends{Chromatograms,ChromatogramsStash,BiocStyle,alabaster.base,fs}
+---
+
+```{r general-setup, echo = FALSE, message = FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE)
+library(BiocStyle)
+```
+
+# Introduction
+
+Data objects in R can be serialized to disk in R's *rds* or *RData* format using
+the base R `save()` function and re-imported using the `load()` function. This
+R-specific binary data format can however not be used easily by other
+programming languages preventing the exchange of R data objects between software
+or programming languages. The *MsStash* package defines basic classes and
+generic methods to export and import chromatograms data objects in
+various storage formats aiming to facilitate data exchange between software. The
+*ChromatogramsStash* package implements portable data storage formats (stashes)
+for data classes from the `r Biocpkg("Chromatograms")` package, including
+the `Chromatograms` object and its various data backends.
+
+# Installation
+
+The package can be installed with the *BiocManager* package using the code
+below.
+
+```{r install, eval = FALSE}
+#' Install BiocManager if not already installed
+install.packages("BiocManager")
+
+#' Install ChromatogramsStash from Bioconductor
+BiocManager::install("ChromatogramsStash")
+```
+
+# A stash for `Chromatograms` objects
+
+Chromatograms data objects can be saved and restored through the
+`saveMsObject()` and `readMsObject()` functions into (or from) Chromatograms
+data stashes. Supported stash formats and their respective parameter objects
+are:
+
+- `PlainTextParam`: storage of data in (a custom) plain text file format.
+- `AlabasterParam`: storage of Chromatograms data using Bioconductor's `r
+  Biocpkg("alabaster.base")` framework using files in HDF5 and JSON format.
+  Chromatograms stashes in this format fully support the functions
+  `saveObject()` and `readObject()` from *alabaster.base*.
+
+See also the vignette from the `r Biocpkg("MsStash")` for details on the formats
+and implementation notes.
+
+As an example we create below a `Chromatograms` object from two example data
+files from the *MsDataHub* package.
