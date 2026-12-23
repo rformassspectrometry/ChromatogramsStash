@@ -4,6 +4,7 @@ exportMethods(saveMsObject)
 exportMethods(saveObject)
 importClassesFrom(Chromatograms,ChromBackendMzR)
 importFrom(Chromatograms,
+  ChromBackendMemory,
   ChromBackendMzR,
   Chromatograms,
   dataOrigin

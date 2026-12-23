@@ -18,10 +18,9 @@
 #' - `ChromBackendMzR`: see [ChromBackendMzRStash] for details and options.
 #' - `ChromBackendMemory`: see [ChromBackendMemoryStash] for details and
 #'   options.
-#' - `ChromBackendSpectra`: see [ChromBackendSpectra] for details and options.
 #'
 #' The data backend of any `Chromatograms` backend can eventually be changed to
-#' one of the above backends using the [Chromatograms::setBackend()] method to
+#' one of the above backends using the [setBackend()] method to
 #' support saving the object into a `Chromatograms` stash. Support for
 #' additional backends respectively data representations might also be provided
 #' by separate R packages.

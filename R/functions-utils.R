@@ -118,5 +118,5 @@
 #' @noRd
 .stash_to_absolute_path <- function(x, path) {
     path <- normalizePath(path, winslash = "/")
-    normalizePath(sub("^[.]", path, x), winslash = "/")
+    normalizePath(sub("^[.]", path, x), winslash = "/", mustWork = FALSE)
 }

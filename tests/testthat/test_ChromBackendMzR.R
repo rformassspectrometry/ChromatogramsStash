@@ -18,9 +18,6 @@ test_that("saveMsObject/readMsObject,ChromBackendMzR,PlainTextParam works", {
     a <- backendInitialize(ChromBackendMzR(), new_fls)
     expect_no_error(saveMsObject(a, p))
     file.remove(new_fls)
-    ## No validity method for ChromBackendMzR
-    ## expect_error(validObject(a), "File(s)", fixed = TRUE)
-    ## expect_error(readMsObject(ChromBackendMzR(), p), "File(s)", fixed = TRUE)
 
     expect_no_error(
         b <- readMsObject(ChromBackendMzR(), p,
@@ -85,7 +82,7 @@ test_that("alabaster functionality works for ChromBackendMzR", {
 
     ## Removing the data files
     unlink(file.path(d, basename(unique(dataOrigin(be_mzr)))))
-    expect_error(res <- readChromBackendMzR(d), "missing")
+    expect_error(res <- readObject(d), "missing")
     res <- readChromBackendMzR(
         d, chromatogramsPath = dataOrigin(be_mzr))
     expect_s4_class(res, "ChromBackendMzR")

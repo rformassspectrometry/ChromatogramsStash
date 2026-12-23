@@ -1,16 +1,6 @@
 test_that("saveMsObject/readMsObject,PlainTextParam works", {
     d <- file.path(tempdir(), "chromatograms_tests")
     ptp <- PlainTextParam(d)
-    a <- Chromatograms()
-
-    ## Empty ChromBackendMemory
-    # a <- Chromatograms()
-    # saveMsObject(a, ptp)
-    # b <- readMsObject(Chromatograms(), ptp)
-    # expect_s4_class(b, "Chromatograms")
-    # expect_s4_class(b@backend, "ChromBackendMemory")
-
-    # unlink(d, recursive = TRUE)
 
     a <- Chromatograms(be_mzr)
     expect_no_error(saveMsObject(a, ptp))
@@ -125,16 +115,25 @@ test_that("saveMsObject,readMsObject,AlabasterParam works", {
     a <- Chromatograms()
 
     ap <- AlabasterParam(d)
-    # expect_no_error(saveMsObject(a, ap))
-    # res <- readMsObject(a, ap)
-    # expect_s4_class(res, "Chromatograms")
-    # expect_s4_class(res@backend, "ChromBackendMemory")
-    # expect_equal(length(res), length(a))
-    # unlink(d, recursive = TRUE)
+    expect_no_error(saveMsObject(a, ap))
+    res <- readMsObject(a, ap)
+    expect_s4_class(res, "Chromatograms")
+    expect_s4_class(res@backend, "ChromBackendMemory")
+    expect_equal(length(res), length(a))
+    unlink(d, recursive = TRUE)
 
     setClass("DummyBackend", contains = "ChromBackend")
     a@backend <- new("DummyBackend")
     expect_error(saveMsObject(a, ap), "save a backend")
+
+    ## ChromBackendMemory
+    expect_no_error(saveMsObject(c_full, ap))
+    res <- readMsObject(Chromatograms(), param = ap)
+    expect_s4_class(res, "Chromatograms")
+    ## TODO: temp fix. Ask if it is a bug.
+    expect_equal(rtime(res), rtime(c_full))
+    expect_equal(mz(res), mz(c_full))
+    unlink(d, recursive = TRUE)
 
     ## ChromBackendMzR
     a <- filterPeaksData(c_mzr, variables = "rtime", ranges = c(16, 20))
@@ -147,8 +146,6 @@ test_that("saveMsObject,readMsObject,AlabasterParam works", {
     res@processingQueue[[1]]@FUN <- "filterPeaksData"
     expect_equal(rtime(res), rtime(a))
     expect_equal(mz(res), mz(a))
-    unlink(d, recursive = TRUE)
-
     unlink(d, recursive = TRUE)
 })
 

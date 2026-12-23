@@ -53,11 +53,10 @@ backends are supported:
 \item \code{ChromBackendMzR}: see \link{ChromBackendMzRStash} for details and options.
 \item \code{ChromBackendMemory}: see \link{ChromBackendMemoryStash} for details and
 options.
-\item \code{ChromBackendSpectra}: see \link[Chromatograms:ChromBackendSpectra]{ChromBackendSpectra} for details and options.
 }
 
 The data backend of any \code{Chromatograms} backend can eventually be changed to
-one of the above backends using the \code{\link[Chromatograms:setBackend]{Chromatograms::setBackend()}} method to
+one of the above backends using the \code{\link[=setBackend]{setBackend()}} method to
 support saving the object into a \code{Chromatograms} stash. Support for
 additional backends respectively data representations might also be provided
 by separate R packages.

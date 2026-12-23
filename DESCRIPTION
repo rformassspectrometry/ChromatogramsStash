@@ -30,11 +30,9 @@ Imports:
     methods,
     Chromatograms,
     utils,
-    S4Vectors,
     alabaster.base,
     jsonlite,
-    MsCoreUtils,
-    BiocParallel
+    MsCoreUtils
 Suggests:
     knitr,
     BiocStyle,

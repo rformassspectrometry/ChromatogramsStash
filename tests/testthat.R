@@ -1,5 +1,4 @@
 library(testthat)
-library(Spectra)
 library(Chromatograms)
 library(MsBackendMetaboLights) ## remove MsbackendMetaboLights dependency for test and examples
 library(mzR)
@@ -7,19 +6,6 @@ library(IRanges)
 library(S4Vectors)
 library(MsDataHub)
 library(alabaster.base)
-
-### Test ChromBackendSpectra
-be <- backendInitialize(MsBackendMetaboLights(),
-    mtblsId = "MTBLS39",
-    filePattern = c("63B.cdf")
-)
-s <- Spectra(be)
-s <- setBackend(s, MsBackendMemory())
-be_empty <- new("ChromBackendSpectra")
-be <- backendInitialize(be_empty, s)
-
-be_sp <- be
-c_sp <- Chromatograms(be)
 
 ### Test ChrombackendMzR
 # fetch files

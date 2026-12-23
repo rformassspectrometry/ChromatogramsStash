@@ -46,7 +46,6 @@ From the [*Chromatograms*](https://bioconductor.org/packages/Chromatograms) pack
 - `Chromatograms`
 - `ChromBackendMzR`
 - `ChromBackendMemory`
-- `ChromBackendSpectra`
 
 ---
 
